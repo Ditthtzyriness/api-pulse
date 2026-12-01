@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Pulse — Lightweight REST & Webhook Tester</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">DEV UTILITY • ZERO BACKEND</span>
+      <h1>API Pulse</h1>
+      <p>Kirim request HTTP (GET, POST, PUT, DELETE), atur custom headers, dan inspeksi response JSON + latency secara instan.</p>
+    </header>
+
+    <section class="card">
+      <div class="url-bar">
+        <select id="method">
+          <option value="GET">GET</option>
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+          <option value="PATCH">PATCH</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <input type="url" id="urlInput" placeholder="https://jsonplaceholder.typicode.com/posts/1" />
+        <button id="btnSend" class="primary">Send</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="headersInput">Headers (JSON)</label>
+          <textarea id="headersInput" rows="5">{"Content-Type": "application/json"}</textarea>
+        </div>
+        <div>
+          <label for="bodyInput">Request Body (JSON)</label>
+          <textarea id="bodyInput" rows="5" placeholder='{"title": "test", "userId": 1}'></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnSampleGet" class="secondary">Contoh GET</button>
+        <button id="btnSamplePost" class="secondary">Contoh POST</button>
+        <button id="btnCurl" class="secondary">Salin sebagai cURL</button>
+      </div>
+    </section>
+
+    <section id="responseSection" class="card hidden">
+      <div class="res-meta">
+        <span id="statusBadge" class="pill">200 OK</span>
+        <span id="timeBadge" class="pill neutral">0 ms</span>
+        <span id="sizeBadge" class="pill neutral">0 B</span>
+        <button id="btnCopyRes" class="secondary small">Salin Response</button>
+      </div>
+      <pre><code id="responseBody"></code></pre>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
